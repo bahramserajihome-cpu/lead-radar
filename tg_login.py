@@ -15,7 +15,7 @@ import time
 import requests
 from telethon.sync import TelegramClient
 from telethon.sessions import StringSession
-from telethon.errors import SessionPasswordNeededError
+from telethon.errors import SessionPasswordNeededError, PhoneCodeInvalidError, PhoneCodeExpiredError
 
 API_ID, API_HASH = int(os.environ["TG_API_ID"]), os.environ["TG_API_HASH"]
 TOKEN = os.environ["TELEGRAM_BOT_TOKEN"]
@@ -68,27 +68,36 @@ if not CHAT:
 client = TelegramClient(StringSession(), API_ID, API_HASH)
 client.connect()
 sent = client.send_code_request(PHONE)
-say("🔐 تلگرام یه کد ورود به اکانت دوم فرستاد.\nکد رو با فاصله بین عددها همینجا بفرست، مثلاً: 1 2 3 4 5\n(۱۰ دقیقه وقت داری)")
+say("🔐 تلگرام همین الان یه کد ورود «جدید» فرستاد.\nفقط همین کد جدید رو با فاصله بین عددها همینجا بفرست، مثلاً: 1 2 3 4 5\n(کدهای قبلی دیگه کار نمی‌کنن — ۱۰ دقیقه وقت داری)")
 FA = str.maketrans("۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩", "01234567890123456789")
-code = ""
 deadline = time.time() + 600
-while len(code) < 5 and time.time() < deadline:
+signed = False
+tries = 0
+while not signed and time.time() < deadline and tries < 4:
     text, offset = wait_reply(offset, int(deadline - time.time()))
     if not text:
         break
     code = re.sub(r"[^0-9]", "", text.translate(FA))
     if len(code) < 5:
         say("این کد نبود 🙂 فقط عددهای کد ورود رو با فاصله بفرست، مثلاً: 1 2 3 4 5")
-if len(code) < 5:
-    say("⏱ کد نرسید. دوباره از GitHub اجرا کن."); sys.exit(1)
-try:
-    client.sign_in(PHONE, code, phone_code_hash=sent.phone_code_hash)
-except SessionPasswordNeededError:
-    say("این اکانت رمز دومرحله‌ای داره. رمز رو همینجا بفرست (پیامت بلافاصله پاک میشه).")
-    pw, offset = wait_reply(offset, 300)
-    if not pw:
-        say("⏱ رمز نرسید. دوباره اجرا کن."); sys.exit(1)
-    client.sign_in(password=pw)
+        continue
+    tries += 1
+    try:
+        client.sign_in(PHONE, code, phone_code_hash=sent.phone_code_hash)
+        signed = True
+    except PhoneCodeInvalidError:
+        say("❌ این کد درست نبود. آخرین کدی که تلگرام فرستاده رو دوباره با فاصله بفرست.")
+    except PhoneCodeExpiredError:
+        say("⏱ کد منقضی شد. چند دقیقه بعد دوباره از GitHub اجرا کن."); sys.exit(1)
+    except SessionPasswordNeededError:
+        say("این اکانت رمز دومرحله‌ای داره. رمز رو همینجا بفرست (پیامت بلافاصله پاک میشه).")
+        pw, offset = wait_reply(offset, 300)
+        if not pw:
+            say("⏱ رمز نرسید. دوباره اجرا کن."); sys.exit(1)
+        client.sign_in(password=pw)
+        signed = True
+if not signed:
+    say("⏱ وصل نشد. چند دقیقه بعد دوباره امتحان می‌کنیم."); sys.exit(1)
 me = client.get_me()
 session_string = client.session.save()
 client.disconnect()
