@@ -69,10 +69,18 @@ client = TelegramClient(StringSession(), API_ID, API_HASH)
 client.connect()
 sent = client.send_code_request(PHONE)
 say("🔐 تلگرام یه کد ورود به اکانت دوم فرستاد.\nکد رو با فاصله بین عددها همینجا بفرست، مثلاً: 1 2 3 4 5\n(۱۰ دقیقه وقت داری)")
-text, offset = wait_reply(offset)
-if not text:
+FA = str.maketrans("۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩", "01234567890123456789")
+code = ""
+deadline = time.time() + 600
+while len(code) < 5 and time.time() < deadline:
+    text, offset = wait_reply(offset, int(deadline - time.time()))
+    if not text:
+        break
+    code = re.sub(r"[^0-9]", "", text.translate(FA))
+    if len(code) < 5:
+        say("این کد نبود 🙂 فقط عددهای کد ورود رو با فاصله بفرست، مثلاً: 1 2 3 4 5")
+if len(code) < 5:
     say("⏱ کد نرسید. دوباره از GitHub اجرا کن."); sys.exit(1)
-code = re.sub(r"\D", "", text)
 try:
     client.sign_in(PHONE, code, phone_code_hash=sent.phone_code_hash)
 except SessionPasswordNeededError:
