@@ -183,9 +183,11 @@ def fetch_telegram_public():
 
 def fetch_telegram_groups():
     """فاز ۲: خواندن گروه‌های تلگرام با یک اکانت جدا (Telethon)."""
-    api_id, api_hash, sess = os.getenv("TG_API_ID"), os.getenv("TG_API_HASH"), os.getenv("TG_SESSION")
-    if not (api_id and api_hash and sess):
+    from tgcommon import tg_creds
+    creds = tg_creds()
+    if not creds:
         return []
+    api_id, api_hash, sess = creds
     try:
         from telethon.sync import TelegramClient
         from telethon.sessions import StringSession
@@ -210,7 +212,7 @@ def fetch_telegram_groups():
                     uname = getattr(ent, "username", None)
                     title = getattr(ent, "title", "") or str(uname)
                     for msg in client.iter_messages(ent, limit=100):
-                        if not msg.message or msg.date.timestamp() < NOW - MAX_AGE:
+                        if msg.out or not msg.message or msg.date.timestamp() < NOW - MAX_AGE:
                             continue
                         sender = msg.sender
                         s_user = getattr(sender, "username", None) if sender else None
@@ -305,6 +307,8 @@ def tg(method, **data):
 def find_chat_id(st):
     if os.getenv("TELEGRAM_CHAT_ID"):
         return os.getenv("TELEGRAM_CHAT_ID")
+    if st.get("chat_id"):
+        return st["chat_id"]
     res = tg("getUpdates", offset=st.get("tg_offset", 0), timeout=0)
     for u in res.get("result", []):
         st["tg_offset"] = u["update_id"] + 1
