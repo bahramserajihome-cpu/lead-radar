@@ -1,0 +1,39 @@
+{
+  "_help": "تنظیمات رادار مشتری. فقط همین فایل رو برای اضافه/حذف منبع تغییر بده.",
+  "max_age_hours": 72,
+  "min_score_to_alert": 60,
+  "max_alerts_per_run": 15,
+  "advisor_name": "Majeed Seraji",
+  "whatsapp": "+971503556005",
+  "website": "https://amlakdubai.me",
+
+  "reddit_searches": [
+    "dubai (buy OR buying OR purchase) (apartment OR property OR villa OR flat OR studio)",
+    "dubai (\"off plan\" OR offplan OR off-plan)",
+    "dubai \"golden visa\" property",
+    "dubai (invest OR investing OR investment) (property OR \"real estate\" OR apartment)",
+    "(\"move to dubai\" OR \"moving to dubai\" OR \"relocating to dubai\") (buy OR rent OR apartment)",
+    "uae (mortgage OR \"buy a home\" OR \"buy property\")"
+  ],
+  "reddit_subreddits": ["dubai", "UAE", "DubaiRealEstate", "abudhabi", "dubaiexpats", "realestateinvesting", "expats", "NRI", "iran"],
+
+  "telegram_public_channels": [],
+  "telegram_groups": [],
+
+  "location_words": ["dubai", "uae", "emirates", "abu dhabi", "sharjah", "دبی", "امارات", "ابوظبی", "شارجه", "دوبی", "دبي", "الإمارات"],
+
+  "buyer_words": [
+    "looking to buy", "want to buy", "planning to buy", "thinking of buying", "should i buy", "buying", "buy a", "purchase",
+    "off plan", "off-plan", "offplan", "golden visa", "invest", "investment", "mortgage", "down payment", "payment plan",
+    "budget", "aed", "roi", "rental yield", "first home", "apartment", "villa", "townhouse", "studio", "1br", "2br", "1 bed", "2 bed",
+    "recommend", "advice", "which area", "best area", "agent",
+    "خرید", "بخرم", "بخریم", "میخوام بخرم", "می‌خوام بخرم", "سرمایه گذاری", "سرمایه‌گذاری", "پیش خرید", "پیش‌خرید", "اف پلن",
+    "اقامت", "گلدن ویزا", "ویزای طلایی", "آپارتمان", "ویلا", "قسطی", "اقساط", "بودجه", "مشاور املاک", "معرفی کنید", "پیشنهاد",
+    "شراء", "شقة", "استثمار", "فيلا"
+  ],
+
+  "seller_spam_words": [
+    "dm me for", "contact us", "message me on whatsapp", "we offer", "our agency", "book a call", "for sale:", "exclusive listing",
+    "brokerage", "hiring", "job", "تماس بگیرید", "جهت مشاوره", "واگذاری", "فروش فوری", "استخدام", "تبلیغات"
+  ]
+}
