@@ -68,6 +68,7 @@ if not CHAT:
 client = TelegramClient(StringSession(), API_ID, API_HASH)
 client.connect()
 sent = client.send_code_request(PHONE)
+print("Code delivery type:", type(sent.type).__name__, "next:", type(sent.next_type).__name__ if sent.next_type else None, "timeout:", sent.timeout)
 say("🔐 تلگرام همین الان یه کد ورود «جدید» فرستاد.\nفقط همین کد جدید رو با فاصله بین عددها همینجا بفرست، مثلاً: 1 2 3 4 5\n(کدهای قبلی دیگه کار نمی‌کنن — ۱۰ دقیقه وقت داری)")
 FA = str.maketrans("۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩", "01234567890123456789")
 deadline = time.time() + 600
