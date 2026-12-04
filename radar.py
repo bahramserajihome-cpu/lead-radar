@@ -185,6 +185,7 @@ def fetch_telegram_groups():
     """فاز ۲: خواندن گروه‌های تلگرام با یک اکانت جدا (Telethon)."""
     from tgcommon import tg_creds
     creds = tg_creds()
+    log("telegram creds:", {k: bool(os.getenv(k)) for k in ("TG_API_ID", "TG_API_HASH", "TG_SESSION")})
     if not creds:
         return []
     api_id, api_hash, sess = creds
@@ -202,6 +203,7 @@ def fetch_telegram_groups():
             for d in client.iter_dialogs(limit=200):
                 if d.is_group:
                     targets.append(d.entity)
+            log("telegram groups found:", len(targets))
             done = set()
             for tgt in targets:
                 try:
@@ -232,6 +234,7 @@ def fetch_telegram_groups():
                     problems.append(f"group {tgt}: {str(e)[:60]}")
     except Exception as e:
         problems.append(f"Telegram login: {str(e)[:80]}")
+    log("telegram messages read:", len(items))
     return items
 
 
