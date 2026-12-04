@@ -1,17 +1,20 @@
 name: Lead Radar
+# Runs the radar every 30 minutes for ~5h45m, then starts the next run itself.
+# (Needs a public repo so Actions minutes are free.)
 on:
-  schedule:
-    - cron: "7,37 * * * *"
   workflow_dispatch:
+  schedule:
+    - cron: "7 3 * * *"   # daily safety restart if the chain ever stops
 permissions:
   contents: write
+  actions: write
 concurrency:
-  group: radar
-  cancel-in-progress: false
+  group: radar-loop
+  cancel-in-progress: true
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 355
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -19,7 +22,7 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
-      - name: Run radar
+      - name: Radar loop
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
@@ -29,19 +32,21 @@ jobs:
           TG_API_ID: ${{ secrets.TG_API_ID }}
           TG_API_HASH: ${{ secrets.TG_API_HASH }}
           TG_SESSION: ${{ secrets.TG_SESSION }}
-        run: python radar.py
-      - name: Run promoter
-        env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          TG_API_ID: ${{ secrets.TG_API_ID }}
-          TG_API_HASH: ${{ secrets.TG_API_HASH }}
-          TG_SESSION: ${{ secrets.TG_SESSION }}
-        run: python promoter.py || true
-      - name: Save memory
         run: |
           git config user.name "lead-radar"
           git config user.email "radar@users.noreply.github.com"
-          git add state/seen.json
-          if [ -f state/ads_state.json ]; then git add state/ads_state.json; fi
-          git diff --cached --quiet || (git commit -m "radar state" && git pull --rebase -q && git push)
+          for i in $(seq 1 11); do
+            echo "=== round $i $(date -u)"
+            git pull --rebase -q || true
+            python radar.py || true
+            python promoter.py || true
+            git add state/seen.json
+            if [ -f state/ads_state.json ]; then git add state/ads_state.json; fi
+            git diff --cached --quiet || (git commit -q -m "radar state" && (git push -q || (git pull --rebase -q && git push -q)))
+            if [ "$i" -lt 11 ]; then sleep 1800; fi
+          done
+      - name: Start next run
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run radar.yml --ref main
