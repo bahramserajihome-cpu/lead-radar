@@ -117,6 +117,15 @@ def main():
                 print("joiner: no new group found"); save(st); return
             try:
                 client(JoinChannelRequest(candidate))
+                # بی‌صدا + آرشیو، تا تو لیست چت‌های اصلی دیده نشه
+                try:
+                    from telethon.tl.functions.account import UpdateNotifySettingsRequest
+                    from telethon.tl.types import InputNotifyPeer, InputPeerNotifySettings
+                    client(UpdateNotifySettingsRequest(peer=InputNotifyPeer(client.get_input_entity(candidate)),
+                                                       settings=InputPeerNotifySettings(mute_until=2**31 - 1)))
+                    client.edit_folder(candidate, 1)
+                except Exception as e:
+                    st["log"].append(f"{now_d:%Y-%m-%d %H:%M} ARCHIVE-ERR {str(e)[:60]}")
                 st["joined"][str(candidate.id)] = {"title": candidate.title, "username": candidate.username,
                                                    "members": candidate.participants_count, "at": today}
                 st["today"] += 1
