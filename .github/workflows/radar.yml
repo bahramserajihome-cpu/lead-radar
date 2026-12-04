@@ -40,8 +40,10 @@ jobs:
             git pull --rebase -q || true
             python radar.py || true
             python promoter.py || true
+            python joiner.py || true
             git add state/seen.json
             if [ -f state/ads_state.json ]; then git add state/ads_state.json; fi
+            if [ -f state/join_state.json ]; then git add state/join_state.json; fi
             git diff --cached --quiet || (git commit -q -m "radar state" && (git push -q || (git pull --rebase -q && git push -q)))
             if [ "$i" -lt 11 ]; then sleep 1800; fi
           done
