@@ -248,24 +248,56 @@ def norm(s):
     return (s or "").lower().replace("‌", " ")
 
 
+PHONE_RE = re.compile(r"(\+?\d[\d\s\-]{8,}\d)|([\u06F0-\u06F9\u0660-\u0669][\u06F0-\u06F9\u0660-\u0669\s\-]{8,})")
+LINK_RE = re.compile(r"(https?://|www\.|t\.me/|wa\.me|@[A-Za-z0-9_]{4,})", re.I)
+EMOJI_RE = re.compile("[\U0001F300-\U0001FAFF\u2600-\u27BF]")
+AGENT_WORDS = ["تماس بگیرید", "جهت مشاوره", "جهت اطلاعات", "مشاوره رایگان", "فروش فوری", "فروش ویژه", "پیش فروش", "پیش‌فروش",
+               "آفر", "تخفیف", "رزرو", "واگذاری", "به فروش میرسد", "به فروش می‌رسد", "قیمت استثنایی", "پرداخت اقساطی",
+               "پلن پرداخت", "تحویل", "سازنده", "پروژه", "لوکیشن", "استخدام", "تبلیغ", "کانال ما", "دایرکت", "پیوی",
+               "پی وی", "واتساپ", "مشاور املاک", "املاک ما", "شرکت", "ویزا", "بلیط", "تور ", "کاریابی", "نیازمندیم",
+               "dm me", "contact us", "call now", "for sale", "payment plan", "handover", "launch", "exclusive", "our agency",
+               "whatsapp", "book now", "limited units", "starting from", "roi of", "brokerage", "hiring"]
+SEEK_WORDS = ["دنبال", "میخوام", "می‌خوام", "می خوام", "میخواهم", "می‌خواهم", "قصد دارم", "قصد خرید", "کسی ", "سراغ دار",
+              "معرفی کنید", "معرفی کنین", "پیشنهاد می", "پیشنهادتون", "راهنمایی", "بخرم", "بخریم", "اجاره کنم", "بگیرم",
+              "نیاز دارم", "لازم دارم", "کجا ", "چطوره", "چه منطقه", "کدوم منطقه", "تجربه", "ارزش داره", "بهتره",
+              "looking for", "looking to", "want to buy", "planning to", "thinking of", "need a", "any recommendation",
+              "recommend", "advice", "should i", "where to", "which area", "is it worth", "anyone"]
+PROPERTY_WORDS = ["ملک", "خانه", "خونه", "آپارتمان", "اپارتمان", "ویلا", "واحد", "استودیو", "یک خواب", "یه خواب", "دو خواب",
+                  "سه خواب", "اجاره", "خرید", "سرمایه", "گلدن", "اقامت از طریق", "رهن", "مسکن", "property", "apartment",
+                  "villa", "flat", "studio", "1br", "2br", "1 bed", "2 bed", "rent", "buy", "invest", "off plan", "off-plan",
+                  "golden visa", "real estate", "home", "house"]
+BUY_WORDS = ["خرید", "بخرم", "بخریم", "سرمایه", "گلدن", "اقامت از طریق", "buy", "invest", "purchase", "off plan",
+             "off-plan", "golden visa", "mortgage"]
+
+
 def keyword_score(it):
-    t = norm(it["title"] + "\n" + it["text"])
+    """فقط کسی که خودش دنبال ملک است؛ آگهی و مشاور املاک و تبلیغ رد می‌شود."""
+    raw = it["title"] + "\n" + it["text"]
+    t = norm(raw)
     sub = it["where"].lower().removeprefix("r/")
     in_dubai = it.get("dubai_context") or sub in DUBAI_SUBS or any(w in t for w in CONFIG["location_words"])
     if not in_dubai:
         return 0
-    spam = sum(1 for w in CONFIG["seller_spam_words"] if w in t)
-    if spam >= 2:
+    # نشانه‌های آگهی/مشاور: شماره تلفن، لینک، متن خیلی بلند، اموجی زیاد، کلمات تبلیغاتی
+    if PHONE_RE.search(raw) or LINK_RE.search(raw):
         return 0
-    hits = sum(1 for w in CONFIG["buyer_words"] if norm(w) in t)
-    if hits == 0:
+    if len(raw) > 700 or len(EMOJI_RE.findall(raw)) > 5:
         return 0
-    score = 15 + hits * 10
-    if any(norm(w) in t for w in STRONG):
-        score += 35
-    if "?" in t or "؟" in t:
+    agent = sum(1 for w in AGENT_WORDS if norm(w) in t)
+    if agent >= 2:
+        return 0
+    seek = any(norm(w) in t for w in SEEK_WORDS) or "?" in raw or "؟" in raw
+    prop = any(norm(w) in t for w in PROPERTY_WORDS)
+    if not (seek and prop):
+        return 0
+    score = 60
+    if any(norm(w) in t for w in BUY_WORDS):
+        score += 20
+    if "?" in raw or "؟" in raw:
         score += 10
-    score -= spam * 20
+    if any(norm(w) in t for w in STRONG):
+        score += 10
+    score -= agent * 25
     return max(0, min(100, score))
 
 
@@ -352,6 +384,9 @@ def main():
     if not os.getenv("TELEGRAM_BOT_TOKEN"):
         log("TELEGRAM_BOT_TOKEN missing"); sys.exit(1)
     st = load_state()
+    if st.get("scorer_v") != 2:
+        st["seen"] = {k: v for k, v in st["seen"].items() if not k.startswith("tgg_")}
+        st["scorer_v"] = 2
     chat_id = find_chat_id(st)
     if not chat_id:
         log("هنوز کسی به ربات پیام نداده — در تلگرام به ربات /start بفرستید.")
@@ -380,7 +415,7 @@ def main():
         if it["created"] < NOW - MAX_AGE:
             continue
         it["kw"] = keyword_score(it)
-        if it["kw"] >= 25:
+        if it["kw"] >= 50:
             fresh.append(it)
     fresh.sort(key=lambda x: -x["kw"])
     fresh = fresh[:40]
