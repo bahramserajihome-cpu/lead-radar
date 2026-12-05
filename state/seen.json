@@ -461,13 +461,19 @@
   "h_349fe2f8e2e1575f665355f54c37fbb3": 1796476601.5189724,
   "tgg_1810522303_37733": 1796476601.5189724,
   "tgg_1396131147_112937": 1796478825.769218,
-  "h_7df2bffa294e6b32a439ff147030890b": 1796478825.769218
+  "h_7df2bffa294e6b32a439ff147030890b": 1796478825.769218,
+  "tgg_1799387219_60369": 1796480649.6237311,
+  "h_1a60a67f6acdffe1d61c5f54843564ab": 1796480649.6237311,
+  "tgg_1396131147_112938": 1796480649.6237311,
+  "tgg_1708263487_292606": 1796480649.6237311,
+  "tgg_1708263487_292605": 1796480649.6237311,
+  "h_86481bb376bfd4b004573c592a1a0477": 1796480649.6237311
  },
  "chat_id": 6450539692,
  "tg_offset": 75537787,
  "welcomed": true,
  "total_alerts": 10,
- "last_run": 1796478825.769218,
+ "last_run": 1796480649.6237311,
  "last_problems": [
   "Reddit search: 404 Client Error: Not Found for url: https://www.reddit.com/search.rss?q=dubai+%",
   "r/dubai: 429 Client Error: Too Many Requests for url: https://www.red",
@@ -478,7 +484,7 @@
   "r/realestateinvesting: 429 Client Error: Too Many Requests for url: https://www.red",
   "r/expats: 429 Client Error: Too Many Requests for url: https://www.red",
   "r/NRI: 429 Client Error: Too Many Requests for url: https://www.red",
-  "r/iran: 404 Client Error: Not Found for url: https://www.reddit.com/"
+  "r/iran: 429 Client Error: Too Many Requests for url: https://www.red"
  ],
  "scorer_v": 3
 }
