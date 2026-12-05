@@ -1,9 +1,11 @@
 {
  "joined": {},
- "skipped": {},
+ "skipped": {
+  "1799387219": "join request sent"
+ },
  "day": "2026-12-05",
- "today": 0,
+ "today": 1,
  "paused_until": 0,
- "term_i": 0,
+ "term_i": 1,
  "log": []
 }
