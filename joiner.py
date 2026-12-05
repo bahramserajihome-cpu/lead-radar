@@ -32,10 +32,10 @@ SEARCH_TERMS = [
 RELEVANT = ["دبی", "امارات", "ابوظبی", "شارجه", "مهاجرت", "اقامت", "ملک", "املاک", "سرمایه",
             "dubai", "uae", "emirates", "abu dhabi", "sharjah", "property", "real estate", "expat", "invest"]
 MIN_MEMBERS = 300
-MAX_PER_DAY = 3
-MAX_TOTAL = 40
+MAX_PER_DAY = 8
+MAX_TOTAL = 60
 HOURS = (9, 22)          # ساعات دبی
-CHANCE_PER_RUN = 0.25    # عضویت‌ها پخش شوند، نه پشت سر هم
+CHANCE_PER_RUN = 0.6    # عضویت‌ها پخش شوند، نه پشت سر هم
 
 
 def notify(text):
@@ -133,7 +133,7 @@ def main():
                 print("joiner: joined", candidate.username)
             except errors.InviteRequestSentError:
                 st["skipped"][str(candidate.id)] = "join request sent"
-                st["today"] += 1
+                st["log"].append(f"{now_d:%Y-%m-%d %H:%M} REQUESTED @{candidate.username}")
             except (errors.ChannelPrivateError, errors.UserBannedInChannelError, errors.ChannelInvalidError) as e:
                 st["skipped"][str(candidate.id)] = type(e).__name__
     except (errors.FloodWaitError, errors.ChannelsTooMuchError) as e:
