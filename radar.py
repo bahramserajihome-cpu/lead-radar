@@ -368,6 +368,21 @@ def badge(score):
     return "🔥 داغ" if score >= 80 else ("🟠 گرم" if score >= 60 else "🟡 سرد")
 
 
+DM_TEMPLATE = ("سلام وقتتون بخیر 🌹 پیامتون رو تو گروه «{where}» دیدم که دنبال ملک در دبی هستید. "
+               "من مجید هستم، مشاور مستقل املاک و سرمایه‌گذاری در دبی. اگه دوست داشته باشید، با توجه به بودجه و هدفتون "
+               "چند گزینه خوب و مطمئن براتون می‌فرستم. واتساپ: +971503556005")
+
+
+def alert_buttons(it):
+    rows = []
+    a = it.get("author") or ""
+    if a.startswith("@"):
+        rows.append([{"text": "💬 پیام به این مشتری", "url": f"https://t.me/{a[1:]}"}])
+    if it.get("url"):
+        rows.append([{"text": "🔗 دیدن پیامش در گروه", "url": it["url"]}])
+    return {"inline_keyboard": rows} if rows else None
+
+
 def format_alert(it, ai):
     score = ai.get("score", it["kw"]) if ai else it["kw"]
     e = html.escape
@@ -381,11 +396,9 @@ def format_alert(it, ai):
     if len(body) > 600:
         body = body[:600] + "…"
     lines.append(f"\n<blockquote>{e(body)}</blockquote>")
-    if ai and ai.get("reply"):
-        lines.append("✍️ جواب پیشنهادی (لمس کن تا کپی بشه):")
-        lines.append(f"<code>{e(ai['reply'])}</code>")
-    if it.get("url"):
-        lines.append(f'\n🔗 <a href="{e(it["url"])}">باز کردن پست و جواب دادن</a>')
+    reply = (ai or {}).get("reply") or DM_TEMPLATE.format(where=it["where"])
+    lines.append("✍️ پیام آماده (لمس کن تا کپی بشه، بعد دکمه «پیام به این مشتری» رو بزن):")
+    lines.append(f"<code>{e(reply)}</code>")
     return "\n".join(lines)[:4000]
 
 
@@ -459,8 +472,9 @@ def main():
     picked = picked[:CONFIG.get("max_alerts_per_run", 15)]
 
     for it, ai in picked:
+        extra = {"reply_markup": alert_buttons(it)} if alert_buttons(it) else {}
         res = tg("sendMessage", chat_id=chat_id, parse_mode="HTML",
-                 text=format_alert(it, ai), disable_web_page_preview=True)
+                 text=format_alert(it, ai), disable_web_page_preview=True, **extra)
         if not res.get("ok"):
             log("send failed:", res)
         time.sleep(1.2)
