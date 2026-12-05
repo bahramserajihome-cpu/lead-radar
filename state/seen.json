@@ -233,17 +233,19 @@
   "tgg_1396131147_112903": 1796458117.0186396,
   "tgg_1708263487_292570": 1796458117.0186396,
   "tgg_1708263487_292569": 1796458117.0186396,
-  "tgg_1708263487_292564": 1796458117.0186396
+  "tgg_1708263487_292564": 1796458117.0186396,
+  "tgg_1396131147_112906": 1796459939.7745185,
+  "tgg_1396131147_112905": 1796459939.7745185
  },
  "chat_id": 6450539692,
  "tg_offset": 75537787,
  "welcomed": true,
  "total_alerts": 9,
- "last_run": 1796458117.0186396,
+ "last_run": 1796459939.7745185,
  "last_problems": [
   "Reddit search: 404 Client Error: Not Found for url: https://www.reddit.com/search.rss?q=dubai+%",
   "r/dubai: 429 Client Error: Too Many Requests for url: https://www.red",
-  "r/UAE: 429 Client Error: Too Many Requests for url: https://www.red",
+  "r/UAE: 404 Client Error: Not Found for url: https://www.reddit.com/",
   "r/DubaiRealEstate: 429 Client Error: Too Many Requests for url: https://www.red",
   "r/abudhabi: 429 Client Error: Too Many Requests for url: https://www.red",
   "r/dubaiexpats: 429 Client Error: Too Many Requests for url: https://www.red",
