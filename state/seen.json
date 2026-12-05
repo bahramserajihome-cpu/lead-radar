@@ -4,7 +4,7 @@
  "tg_offset": 75537787,
  "welcomed": true,
  "total_alerts": 0,
- "last_run": 1796437669.582329,
+ "last_run": 1796439492.7664843,
  "last_problems": [
   "Reddit search: 404 Client Error: Not Found for url: https://www.reddit.com/search.rss?q=dubai+%",
   "r/dubai: 429 Client Error: Too Many Requests for url: https://www.red",
@@ -12,7 +12,7 @@
   "r/DubaiRealEstate: 429 Client Error: Too Many Requests for url: https://www.red",
   "r/abudhabi: 429 Client Error: Too Many Requests for url: https://www.red",
   "r/dubaiexpats: 429 Client Error: Too Many Requests for url: https://www.red",
-  "r/realestateinvesting: 404 Client Error: Not Found for url: https://www.reddit.com/",
+  "r/realestateinvesting: 429 Client Error: Too Many Requests for url: https://www.red",
   "r/expats: 429 Client Error: Too Many Requests for url: https://www.red",
   "r/NRI: 429 Client Error: Too Many Requests for url: https://www.red",
   "r/iran: 429 Client Error: Too Many Requests for url: https://www.red"
