@@ -1,0 +1,37 @@
+name: Join groups now
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  join:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Join burst
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TG_API_ID: ${{ secrets.TG_API_ID }}
+          TG_API_HASH: ${{ secrets.TG_API_HASH }}
+          TG_SESSION: ${{ secrets.TG_SESSION }}
+        run: |
+          python -c "
+          import random, time, joiner
+          joiner.CHANCE_PER_RUN = 1
+          joiner.HOURS = (0, 24)
+          for i in range(12):
+              joiner.NOW = time.time()
+              joiner.main()
+              time.sleep(random.randint(40, 90))
+          "
+      - name: Save
+        run: |
+          git config user.name "lead-radar"
+          git config user.email "radar@users.noreply.github.com"
+          git add state/join_state.json || true
+          git diff --cached --quiet || (git commit -q -m "join state" && (git push -q || (git pull --rebase -q && git push -q)))
