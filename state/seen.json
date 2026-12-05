@@ -488,13 +488,27 @@
   "h_60ef15928430532fb87e1f3fef83c59d": 1796486120.876313,
   "tgg_1396131147_112947": 1796486120.876313,
   "tgg_1708263487_292609": 1796486120.876313,
-  "h_249bf3ad4a04ea6e462026462e9c2948": 1796486120.876313
+  "h_249bf3ad4a04ea6e462026462e9c2948": 1796486120.876313,
+  "tgg_1708263487_292617": 1796487944.290913,
+  "h_d9a2ee3d3536b3bbccc524f9f0435f8d": 1796487944.290913,
+  "tgg_1708263487_292615": 1796487944.290913,
+  "tgg_1708263487_292612": 1796487944.290913,
+  "h_b373dd2b2309300d49a2dbbc12c5e383": 1796487944.290913,
+  "tgg_1799387219_60372": 1796487944.290913,
+  "tgg_1396131147_112955": 1796487944.290913,
+  "h_6a0fdb78292e621c74b4b07dff965815": 1796487944.290913,
+  "tgg_1396131147_112954": 1796487944.290913,
+  "tgg_1396131147_112953": 1796487944.290913,
+  "tgg_1396131147_112952": 1796487944.290913,
+  "tgg_1396131147_112951": 1796487944.290913,
+  "h_5c4183472d79f56efacf680b64dc34ae": 1796487944.290913,
+  "tgg_1396131147_112950": 1796487944.290913
  },
  "chat_id": 6450539692,
  "tg_offset": 75537787,
  "welcomed": true,
  "total_alerts": 10,
- "last_run": 1796486120.876313,
+ "last_run": 1796487944.290913,
  "last_problems": [
   "Reddit search: 404 Client Error: Not Found for url: https://www.reddit.com/search.rss?q=dubai+%",
   "r/dubai: 429 Client Error: Too Many Requests for url: https://www.red",
@@ -505,7 +519,7 @@
   "r/realestateinvesting: 429 Client Error: Too Many Requests for url: https://www.red",
   "r/expats: 429 Client Error: Too Many Requests for url: https://www.red",
   "r/NRI: 429 Client Error: Too Many Requests for url: https://www.red",
-  "r/iran: 429 Client Error: Too Many Requests for url: https://www.red"
+  "r/iran: 404 Client Error: Not Found for url: https://www.reddit.com/"
  ],
  "scorer_v": 3
 }
