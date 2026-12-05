@@ -11,6 +11,7 @@
   REDDIT_CLIENT_ID / REDDIT_CLIENT_SECRET   اختیاری — دسترسی مطمئن‌تر به Reddit
   TG_API_ID / TG_API_HASH / TG_SESSION      اختیاری — خواندن گروه‌های تلگرام (فاز ۲)
 """
+import hashlib
 import html
 import json
 import os
@@ -254,7 +255,7 @@ EMOJI_RE = re.compile("[\U0001F300-\U0001FAFF\u2600-\u27BF]")
 AGENT_WORDS = ["تماس بگیرید", "جهت مشاوره", "جهت اطلاعات", "مشاوره رایگان", "فروش فوری", "فروش ویژه", "پیش فروش", "پیش‌فروش",
                "آفر", "تخفیف", "رزرو", "واگذاری", "به فروش میرسد", "به فروش می‌رسد", "قیمت استثنایی", "پرداخت اقساطی",
                "پلن پرداخت", "تحویل", "سازنده", "پروژه", "لوکیشن", "استخدام", "تبلیغ", "کانال ما", "دایرکت", "پیوی",
-               "پی وی", "واتساپ", "مشاور املاک", "املاک ما", "شرکت", "ویزا", "بلیط", "تور ", "کاریابی", "نیازمندیم",
+               "پی وی", "واتساپ", "مشاور املاک", "املاک ما", "شرکت", "بلیط", "تور ", "کاریابی", "نیازمندیم",
                "dm me", "contact us", "call now", "for sale", "payment plan", "handover", "launch", "exclusive", "our agency",
                "whatsapp", "book now", "limited units", "starting from", "roi of", "brokerage", "hiring"]
 SEEK_WORDS = ["دنبال", "میخوام", "می‌خوام", "می خوام", "میخواهم", "می‌خواهم", "قصد دارم", "قصد خرید", "کسی ", "سراغ دار",
@@ -270,35 +271,44 @@ BUY_WORDS = ["خرید", "بخرم", "بخریم", "سرمایه", "گلدن", "
              "off-plan", "golden visa", "mortgage"]
 
 
+BUSINESS_VOICE = ["میکنیم", "می‌کنیم", "می کنیم", "میدهیم", "می‌دهیم", "ارائه", "خدمات", "تیم ما", "با ما", "به ما",
+                  "پیام دهید", "پیام بدید", "اطلاعات بیشتر", "عضویت", "کانال", "لینک", "ویس", "وکیل", "سفارش", "ارسال بار",
+                  "هزینه", "شروع قیمت", "قیمت از", "فرصت", "از دست ندهید", "بسپار", "تضمین", "کمکم کنین", "کمک کنید",
+                  "we offer", "our ", "contact", "services", "join", "click", "promo", "discount"]
+OTHER_PLACES = ["عمان", "ترکیه", "استانبول", "گرجستان", "تفلیس", "قبرس", "کانادا", "آلمان", "اروپا", "مالزی", "تایلند",
+                "عراق", "ارمنستان", "oman", "turkey", "istanbul", "georgia", "cyprus", "canada"]
+FIRST_PERSON = ["دنبال", "میخوام", "می‌خوام", "می خوام", "میخواهم", "می‌خواهم", "قصد دارم", "قصد خرید", "سراغ دار",
+                "معرفی کنید", "معرفی کنین", "معرفی میکنید", "راهنمایی کنید", "راهنمایی کنین", "راهنماییم", "بخرم", "بخریم",
+                "اجاره کنم", "بگیرم", "نیاز دارم", "لازم دارم", "کسی میتونه", "کسی می‌تونه", "کسی تجربه", "تجربه دارید",
+                "ارزش داره", "پیشنهادتون", "نظرتون", "مشورت",
+                "looking for", "looking to", "want to buy", "planning to buy", "thinking of buying", "should i buy",
+                "any recommendation", "any advice", "which area", "is it worth"]
+
+
 def keyword_score(it):
-    """فقط کسی که خودش دنبال ملک است؛ آگهی و مشاور املاک و تبلیغ رد می‌شود."""
+    """فقط کسی که خودش دنبال ملک در دبی است. آگهی، مشاور، خدمات، کمک‌خواهی و کشورهای دیگر رد می‌شوند."""
     raw = it["title"] + "\n" + it["text"]
     t = norm(raw)
     sub = it["where"].lower().removeprefix("r/")
     in_dubai = it.get("dubai_context") or sub in DUBAI_SUBS or any(w in t for w in CONFIG["location_words"])
     if not in_dubai:
         return 0
-    # نشانه‌های آگهی/مشاور: شماره تلفن، لینک، متن خیلی بلند، اموجی زیاد، کلمات تبلیغاتی
-    if PHONE_RE.search(raw) or LINK_RE.search(raw):
+    if PHONE_RE.search(raw) or LINK_RE.search(raw) or re.search(r"\d{12,}", raw):
         return 0
-    if len(raw) > 700 or len(EMOJI_RE.findall(raw)) > 5:
+    if len(raw) > 400 or raw.count("\n") > 6 or len(EMOJI_RE.findall(raw)) > 3:
         return 0
-    agent = sum(1 for w in AGENT_WORDS if norm(w) in t)
-    if agent >= 2:
+    if any(norm(w) in t for w in AGENT_WORDS + BUSINESS_VOICE + OTHER_PLACES):
         return 0
-    seek = any(norm(w) in t for w in SEEK_WORDS) or "?" in raw or "؟" in raw
+    seek = any(norm(w) in t for w in FIRST_PERSON)
     prop = any(norm(w) in t for w in PROPERTY_WORDS)
     if not (seek and prop):
         return 0
-    score = 60
+    score = 65
     if any(norm(w) in t for w in BUY_WORDS):
         score += 20
     if "?" in raw or "؟" in raw:
         score += 10
-    if any(norm(w) in t for w in STRONG):
-        score += 10
-    score -= agent * 25
-    return max(0, min(100, score))
+    return min(100, score)
 
 
 def ai_score(batch):
@@ -384,9 +394,9 @@ def main():
     if not os.getenv("TELEGRAM_BOT_TOKEN"):
         log("TELEGRAM_BOT_TOKEN missing"); sys.exit(1)
     st = load_state()
-    if st.get("scorer_v") != 2:
+    if st.get("scorer_v") != 3:
         st["seen"] = {k: v for k, v in st["seen"].items() if not k.startswith("tgg_")}
-        st["scorer_v"] = 2
+        st["scorer_v"] = 3
     chat_id = find_chat_id(st)
     if not chat_id:
         log("هنوز کسی به ربات پیام نداده — در تلگرام به ربات /start بفرستید.")
@@ -412,6 +422,10 @@ def main():
             continue
         seen_now.add(it["id"])
         st["seen"][it["id"]] = NOW
+        h = "h_" + hashlib.md5(norm(it["text"])[:300].encode()).hexdigest()
+        if h in st["seen"]:
+            continue
+        st["seen"][h] = NOW
         if it["created"] < NOW - MAX_AGE:
             continue
         it["kw"] = keyword_score(it)
