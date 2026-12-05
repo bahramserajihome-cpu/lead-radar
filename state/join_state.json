@@ -1,11 +1,62 @@
 {
- "joined": {},
+ "joined": {
+  "1708263487": {
+   "title": "ایرانیان مقیم امارات",
+   "username": "iranianresidentuae",
+   "members": 13262,
+   "at": "2026-12-05"
+  },
+  "1915158915": {
+   "title": "گروه مهاجرت به دبی",
+   "username": "amal_tourism16",
+   "members": 401,
+   "at": "2026-12-05"
+  },
+  "2584945709": {
+   "title": "مهاجرت کادردرمان به عمان🇴🇲و امارات🇦🇪",
+   "username": "Oman_UAE_HealthcareStaff",
+   "members": 3561,
+   "at": "2026-12-05"
+  },
+  "1810522303": {
+   "title": "کاریابی و اخذ اقامت دبی🇦🇪",
+   "username": "eqaamat1",
+   "members": 538,
+   "at": "2026-12-05"
+  },
+  "2223843469": {
+   "title": "خرید ملک در دبی",
+   "username": "emaratkhoone",
+   "members": 322,
+   "at": "2026-12-05"
+  },
+  "1684384964": {
+   "title": "مهاجرت و کاریابی در دبی",
+   "username": "iranianguidedubai",
+   "members": 430,
+   "at": "2026-12-05"
+  },
+  "1396131147": {
+   "title": "ایرانیان مقیم دبی",
+   "username": "iraniandubaiii",
+   "members": 2546,
+   "at": "2026-12-05"
+  }
+ },
  "skipped": {
   "1799387219": "join request sent"
  },
  "day": "2026-12-05",
- "today": 1,
+ "today": 8,
  "paused_until": 0,
- "term_i": 1,
- "log": []
+ "term_i": 12,
+ "log": [
+  "2026-12-05 10:15 JOINED @iranianresidentuae ایرانیان مقیم امارات",
+  "2026-12-05 10:16 JOINED @amal_tourism16 گروه مهاجرت به دبی",
+  "2026-12-05 10:17 JOINED @Oman_UAE_HealthcareStaff مهاجرت کادردرمان به عمان🇴🇲و امارات🇦🇪",
+  "2026-12-05 10:18 JOINED @eqaamat1 کاریابی و اخذ اقامت دبی🇦🇪",
+  "2026-12-05 10:19 JOINED @emaratkhoone خرید ملک در دبی",
+  "2026-12-05 10:21 JOINED @iranianguidedubai مهاجرت و کاریابی در دبی",
+  "2026-12-05 10:22 JOINED @iraniandubaiii ایرانیان مقیم دبی"
+ ]
 }
