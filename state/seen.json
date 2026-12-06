@@ -574,13 +574,15 @@
   "tgg_1396131147_112988": 1796515383.9691644,
   "tgg_1708263487_292635": 1796529969.642748,
   "tgg_1708263487_292637": 1796531792.9690046,
-  "h_509439032da4ca47e3ef2179c9f2dfcd": 1796531792.9690046
+  "h_509439032da4ca47e3ef2179c9f2dfcd": 1796531792.9690046,
+  "tgg_1396131147_112989": 1796533655.8624878,
+  "h_228a407a332249240148646fcbce09d2": 1796533655.8624878
  },
  "chat_id": 6450539692,
  "tg_offset": 75537787,
  "welcomed": true,
  "total_alerts": 10,
- "last_run": 1796531830.6076999,
+ "last_run": 1796533655.8624878,
  "last_problems": [
   "Reddit search: 404 Client Error: Not Found for url: https://www.reddit.com/search.rss?q=dubai+%",
   "r/dubai: 429 Client Error: Too Many Requests for url: https://www.red",
