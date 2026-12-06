@@ -87,12 +87,13 @@
  },
  "skipped": {
   "1799387219": "join request sent",
-  "1628664090": "join request sent"
+  "1628664090": "join request sent",
+  "1908030185": "join request sent"
  },
  "day": "2026-12-06",
  "today": 7,
  "paused_until": 0,
- "term_i": 24,
+ "term_i": 25,
  "log": [
   "2026-12-05 10:15 JOINED @iranianresidentuae ایرانیان مقیم امارات",
   "2026-12-05 10:16 JOINED @amal_tourism16 گروه مهاجرت به دبی",
@@ -108,6 +109,7 @@
   "2026-12-06 11:10 JOINED @BrokersInvestors Brokers & Investors - Dubai🇦🇪",
   "2026-12-06 11:40 JOINED @dubai_iran1 ایرانیان دبی🇦🇪",
   "2026-12-06 12:11 JOINED @Omanezat نیازمندیهای عمان و امارات ایرانیان",
-  "2026-12-06 12:41 JOINED @dubai_residencia مهاجرت به دبی"
+  "2026-12-06 12:41 JOINED @dubai_residencia مهاجرت به دبی",
+  "2026-12-06 13:43 REQUESTED @Migration1403"
  ]
 }
