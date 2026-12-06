@@ -53,6 +53,12 @@
    "username": "distress_deals_dubai",
    "members": 6207,
    "at": "2026-12-06"
+  },
+  "1580529385": {
+   "title": "Indian Expats in Dubai",
+   "username": "indianexpatsdubai",
+   "members": 1055,
+   "at": "2026-12-06"
   }
  },
  "skipped": {
@@ -60,9 +66,9 @@
   "1628664090": "join request sent"
  },
  "day": "2026-12-06",
- "today": 2,
+ "today": 3,
  "paused_until": 0,
- "term_i": 17,
+ "term_i": 18,
  "log": [
   "2026-12-05 10:15 JOINED @iranianresidentuae ایرانیان مقیم امارات",
   "2026-12-05 10:16 JOINED @amal_tourism16 گروه مهاجرت به دبی",
@@ -73,6 +79,7 @@
   "2026-12-05 10:22 JOINED @iraniandubaiii ایرانیان مقیم دبی",
   "2026-12-06 09:07 JOINED @IraniansOfAbuDhabi ایرانیان ابوظبی",
   "2026-12-06 09:38 REQUESTED @dubairealtyinvest",
-  "2026-12-06 10:09 JOINED @distress_deals_dubai Distress Property Deals UAE Dubai 🇦🇪"
+  "2026-12-06 10:09 JOINED @distress_deals_dubai Distress Property Deals UAE Dubai 🇦🇪",
+  "2026-12-06 10:39 JOINED @indianexpatsdubai Indian Expats in Dubai"
  ]
 }
