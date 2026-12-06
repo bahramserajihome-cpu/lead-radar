@@ -83,6 +83,12 @@
    "username": "dubai_residencia",
    "members": 2803,
    "at": "2026-12-06"
+  },
+  "1289497745": {
+   "title": "املاک دبی | خرید اقساطی ملک در دبی",
+   "username": "dubaiGP",
+   "members": 459,
+   "at": "2026-12-06"
   }
  },
  "skipped": {
@@ -91,9 +97,9 @@
   "1908030185": "join request sent"
  },
  "day": "2026-12-06",
- "today": 7,
+ "today": 8,
  "paused_until": 0,
- "term_i": 25,
+ "term_i": 27,
  "log": [
   "2026-12-05 10:15 JOINED @iranianresidentuae ایرانیان مقیم امارات",
   "2026-12-05 10:16 JOINED @amal_tourism16 گروه مهاجرت به دبی",
@@ -110,6 +116,7 @@
   "2026-12-06 11:40 JOINED @dubai_iran1 ایرانیان دبی🇦🇪",
   "2026-12-06 12:11 JOINED @Omanezat نیازمندیهای عمان و امارات ایرانیان",
   "2026-12-06 12:41 JOINED @dubai_residencia مهاجرت به دبی",
-  "2026-12-06 13:43 REQUESTED @Migration1403"
+  "2026-12-06 13:43 REQUESTED @Migration1403",
+  "2026-12-06 14:14 JOINED @dubaiGP املاک دبی | خرید اقساطی ملک در دبی"
  ]
 }
