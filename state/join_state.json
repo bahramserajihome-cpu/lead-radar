@@ -50,12 +50,13 @@
   }
  },
  "skipped": {
-  "1799387219": "join request sent"
+  "1799387219": "join request sent",
+  "1628664090": "join request sent"
  },
  "day": "2026-12-06",
  "today": 1,
  "paused_until": 0,
- "term_i": 14,
+ "term_i": 16,
  "log": [
   "2026-12-05 10:15 JOINED @iranianresidentuae ایرانیان مقیم امارات",
   "2026-12-05 10:16 JOINED @amal_tourism16 گروه مهاجرت به دبی",
@@ -64,6 +65,7 @@
   "2026-12-05 10:19 JOINED @emaratkhoone خرید ملک در دبی",
   "2026-12-05 10:21 JOINED @iranianguidedubai مهاجرت و کاریابی در دبی",
   "2026-12-05 10:22 JOINED @iraniandubaiii ایرانیان مقیم دبی",
-  "2026-12-06 09:07 JOINED @IraniansOfAbuDhabi ایرانیان ابوظبی"
+  "2026-12-06 09:07 JOINED @IraniansOfAbuDhabi ایرانیان ابوظبی",
+  "2026-12-06 09:38 REQUESTED @dubairealtyinvest"
  ]
 }
