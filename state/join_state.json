@@ -77,6 +77,12 @@
    "username": "Omanezat",
    "members": 1983,
    "at": "2026-12-06"
+  },
+  "3325219460": {
+   "title": "مهاجرت به دبی",
+   "username": "dubai_residencia",
+   "members": 2803,
+   "at": "2026-12-06"
   }
  },
  "skipped": {
@@ -84,9 +90,9 @@
   "1628664090": "join request sent"
  },
  "day": "2026-12-06",
- "today": 6,
+ "today": 7,
  "paused_until": 0,
- "term_i": 22,
+ "term_i": 24,
  "log": [
   "2026-12-05 10:15 JOINED @iranianresidentuae ایرانیان مقیم امارات",
   "2026-12-05 10:16 JOINED @amal_tourism16 گروه مهاجرت به دبی",
@@ -101,6 +107,7 @@
   "2026-12-06 10:39 JOINED @indianexpatsdubai Indian Expats in Dubai",
   "2026-12-06 11:10 JOINED @BrokersInvestors Brokers & Investors - Dubai🇦🇪",
   "2026-12-06 11:40 JOINED @dubai_iran1 ایرانیان دبی🇦🇪",
-  "2026-12-06 12:11 JOINED @Omanezat نیازمندیهای عمان و امارات ایرانیان"
+  "2026-12-06 12:11 JOINED @Omanezat نیازمندیهای عمان و امارات ایرانیان",
+  "2026-12-06 12:41 JOINED @dubai_residencia مهاجرت به دبی"
  ]
 }
